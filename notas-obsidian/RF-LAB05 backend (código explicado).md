@@ -14,6 +14,9 @@ commit_base: backend-ifam feature/RF-LAB05 (0b16479, etapa 2, 07/10/2026 — Pos
 > [!important] Versão desta nota
 > Descreve a branch `feature/RF-LAB05` do `backend-ifam`, commit `0b16479` (etapa 2: persistência em PostgreSQL). Versões instaladas no `.venv` quando a nota foi escrita: FastAPI 0.141, Pydantic 2.13, SQLAlchemy 2.0.54, Python 3.14. A suíte roda **57 execuções** (32 testes; os HTTP rodam duas vezes, ver Parte 11).
 
+> [!tip] Estudar com o Cline (02/12/2026)
+> Para estudar **guiado**, etapa por etapa, com perguntas e gabarito escondido, use `docs/roteiro_estudo_backend_cline_RF-LAB05.md` (em `ifam-web/docs/` e no repositório de estudo). Abra o projeto no VS Code com o Cline em modo Plan e diga: *"Leia `docs/roteiro_estudo_backend_cline_RF-LAB05.md` e siga as instruções da seção 0. Comece pela Etapa 1."* O roteiro segue a mesma ordem desta nota e acrescenta um exercício para **ver o SQL** que o repositório gera (SQLite em memória com `echo`, sem Docker) e um simulado final de 12 perguntas.
+
 Arquivos cobertos, na ordem em que aparecem aqui (todos dentro de `app/`, salvo os testes e a infra):
 
 1. `main.py` (a porta de entrada)
@@ -955,6 +958,8 @@ Abra `http://localhost:8000/docs` e faça, nesta ordem (é o roteiro da defesa):
 5. `PATCH /999e4567-e89b-12d3-a456-426614174999/status` com `"Aprovada"` → **200**.
 6. `GET /pendentes` de novo → sobrou 1 (Web FullStack).
 7. Para voltar ao início: em memória, reinicie o Uvicorn; no banco, `python -m app.seed --recriar`.
+
+Para **ver o SQL** gerado pelo `SqlAlchemyAlocacaoRepository` (o `SELECT` da fila, o `UPDATE` só das colunas que mudaram e o `COMMIT`) sem Docker, use o script da Etapa 9.5 do `docs/roteiro_estudo_backend_cline_RF-LAB05.md`: ele monta um SQLite em memória, roda o seed e liga `engine.echo = True`.
 
 Experimentos para entender "quebrando":
 
